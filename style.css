@@ -749,13 +749,78 @@ input {
   overflow: hidden;
 }
 
-/* =========================================================
-   3. HEADER & BOTTOM NAV (LIQUID GLASS)
-   ========================================================= */
-#appHeader,
+/* === 3. Header & Identity: Refined Obsidian Glass with Metallic-Gold Finish === */
 .app-header {
   flex-shrink: 0;
+  z-index: 90;
+  box-sizing: border-box;
+  padding: calc(9px + env(safe-area-inset-top, 0px)) 16px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: 
+    linear-gradient(180deg, rgba(10, 10, 12, 0.95) 0%, rgba(6, 6, 8, 0.93) 50%, rgba(3, 3, 5, 0.96) 100%) !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(212, 175, 106, 0.20) !important;
+  box-shadow: 
+    inset 0 1px 0 0 rgba(255, 245, 220, 0.12),
+    0 8px 24px rgba(0, 0, 0, 0.65) !important;
+  backdrop-filter: blur(24px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(140%) !important;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+  pointer-events: auto;
 }
+
+body.light-mode .app-header,
+html.light-mode .app-header,
+:root[data-theme="light"] .app-header {
+  background: 
+    linear-gradient(180deg, rgba(255, 253, 249, 0.95) 0%, rgba(248, 244, 236, 0.90) 50%, rgba(242, 236, 224, 0.94) 100%) !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(184, 151, 88, 0.28) !important;
+  box-shadow: 
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.90),
+    0 8px 20px rgba(50, 35, 15, 0.06) !important;
+  backdrop-filter: blur(24px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(150%) !important;
+}
+
+/* Tab-unified Header Glass: Seamless integration across Membership, Club, Profile, Boutique */
+.app:has(#club-tab.is-active) .app-header,
+body:has(#club-tab.is-active) .app-header,
+body.tab-club-active .app-header {
+  background: 
+    linear-gradient(180deg, rgba(10, 10, 12, 0.95) 0%, rgba(6, 6, 8, 0.93) 50%, rgba(3, 3, 5, 0.96) 100%) !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(212, 175, 106, 0.20) !important;
+  box-shadow: 
+    inset 0 1px 0 0 rgba(255, 245, 220, 0.12),
+    0 8px 24px rgba(0, 0, 0, 0.65) !important;
+  backdrop-filter: blur(24px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(140%) !important;
+}
+
+body.light-mode.tab-club-active .app-header,
+body.light-mode:has(#club-tab.is-active) .app-header,
+html.light-mode:has(#club-tab.is-active) .app-header,
+:root[data-theme="light"]:has(#club-tab.is-active) .app-header {
+  background: 
+    linear-gradient(135deg, rgba(255, 255, 255, 0.65) 0%, rgba(212, 175, 106, 0.09) 30%, transparent 62%),
+    linear-gradient(180deg, rgba(255, 253, 249, 0.93) 0%, rgba(248, 244, 236, 0.87) 50%, rgba(242, 236, 224, 0.92) 100%) !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(184, 151, 88, 0.32) !important;
+  box-shadow: 
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.90),
+    inset 0 -1px 0 0 rgba(184, 151, 88, 0.16),
+    0 8px 24px -4px rgba(50, 35, 15, 0.08),
+    0 2px 6px rgba(50, 35, 15, 0.04) !important;
+  backdrop-filter: blur(24px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+}
+
 
 #appHeader::before,
 .app-header::before,
@@ -779,51 +844,164 @@ html.light-mode .app-header::after {
   opacity: 0 !important;
   pointer-events: none !important;
 }
-.app-header.header-compact {
-  padding: calc(9px + env(safe-area-inset-top, 0px)) 18px 14px;
-}
-.app-header.header-compact .shield-btn {
-  inset-inline-end: 18px;
-}
-.app-header.header-compact .brand {
+
+/* Brand lockup & True horizontal centering relative to the FULL viewport */
+.app-header .brand,
+.brand {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 46px; /* Clearance for far-left back-btn and far-right shield-btn */
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   text-align: center;
-  width: 100%;
+  pointer-events: none;
 }
-.brand-crown-wrapper {
+
+.app-header .brand > * {
+  pointer-events: auto;
+}
+
+.app-header .back-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  inset-inline-start: 16px;
+  z-index: 20;
+}
+
+.app-header .shield-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  inset-inline-end: 16px;
+  z-index: 20;
+}
+
+.app-header .back-btn:active,
+.app-header .shield-btn:active {
+  transform: translateY(-50%) scale(0.9) !important;
+}
+
+.app-header.header-compact {
+  padding: calc(9px + env(safe-area-inset-top, 0px)) 16px 11px;
+}
+.hallmark-wrapper {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+  z-index: 10;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  margin-bottom: 3.5px;
-  position: relative;
-  z-index: 2;
+  margin: 0 0 1px 0;
+  line-height: 1;
 }
+
+.crown-flare-optic {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50px;
+  height: 24px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 240, 180, 0.5) 0%,
+    rgba(226, 177, 60, 0.25) 45%,
+    transparent 75%
+  );
+  filter: blur(5px);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.crown-flare-beam {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 130px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(226, 177, 60, 0.35) 25%,
+    rgba(255, 244, 200, 0.95) 50%,
+    rgba(226, 177, 60, 0.35) 75%,
+    transparent 100%
+  );
+  box-shadow: 0 0 6px 1px rgba(226, 177, 60, 0.55);
+  pointer-events: none;
+  z-index: 6;
+}
+
+body.light-mode .crown-flare-beam {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(180, 130, 40, 0.25) 25%,
+    rgba(212, 175, 106, 0.7) 50%,
+    rgba(180, 130, 40, 0.25) 75%,
+    transparent 100%
+  );
+  box-shadow: none;
+}
+
+body.light-mode .crown-flare-optic {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(212, 175, 106, 0.25) 0%,
+    rgba(180, 130, 40, 0.12) 45%,
+    transparent 70%
+  );
+}
+
 .brand-crown {
   position: relative;
-  z-index: 2;
-  width: 44px;
-  height: 25px;
-  display: block;
-  overflow: visible;
-  filter: drop-shadow(0 1.5px 3px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 1px rgba(35, 22, 4, 0.7));
+  z-index: 10;
+  width: 25px;
+  height: 16px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 6px rgba(226, 177, 60, 0.4));
   transition: transform 0.2s ease;
 }
-body.light-mode .brand-crown,
-html.light-mode .brand-crown {
-  filter: drop-shadow(0 1.5px 2px rgba(40, 25, 5, 0.25));
+
+.crown-sub-diamond {
+  display: block;
+  font-size: 5.5px;
+  line-height: 1;
+  color: #E8BE52;
+  text-shadow: 0 0 4px rgba(232, 190, 82, 0.8);
+  margin-top: 1px;
+  margin-bottom: 0px;
+  z-index: 10;
+  position: relative;
 }
-.app-header.header-compact .brand-crown {
-  width: 44px;
-  height: 25px;
+
+body.light-mode .crown-sub-diamond {
+  color: #875b10;
+  text-shadow: none;
 }
-.app-header.header-compact .brand-title {
-  font-size: clamp(17px, 4.8vw, 20.5px);
-  margin-bottom: 3px;
+
+body.light-mode .brand-crown {
+  filter: drop-shadow(0 2px 2px rgba(40, 30, 10, 0.25)) drop-shadow(0 1px 0px rgba(40, 30, 10, 0.4));
 }
-.app-header.header-compact .brand-tagline-lockup {
-  display: flex !important;
+.app-header.header-compact .brand h1 {
+  margin: 0;
+  font-size: 19px;
+}
+.app-header.header-compact .tagline {
+  display: block;
+}
+.app-header.header-compact .section-rule,
+.app-header.header-compact .section-name {
+  display: none !important;
 }
 .icon-btn {
   position: relative;
@@ -939,181 +1117,159 @@ body.light-mode .shield-btn::before {
   box-shadow: inset 0 1px 3px rgba(100, 70, 20, 0.4);
   background: transparent;
 }
-.brand {
-  position: relative;
-  flex: 1;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  max-width: 480px;
-  margin: 0 auto;
-  padding: 0 44px;
-  box-sizing: border-box;
-}
-
-/* Brand Wordmark — THE 1% CLUB (Imperial Cinzel Roman Serif & Polished Uniform Gold) */
-.brand-title,
-.brand h1 {
-  margin: 0 0 3px 0;
-  font-family: "Cinzel", serif !important;
+.brand h1,
+.brand-title {
+  margin: 0 !important;
+  font-family: "Cormorant Garamond", "Cinzel", serif !important;
   font-weight: 600 !important;
-  font-size: clamp(18px, 5.1vw, 21.5px) !important;
-  letter-spacing: 0.06em !important;
-  text-transform: uppercase;
-  display: inline-block !important;
-  padding: 0 4px !important;
+  font-size: 19.5px !important;
+  line-height: 1.15 !important;
+  letter-spacing: 0.08em !important;
+  white-space: nowrap !important;
+  text-transform: uppercase !important;
   background: linear-gradient(
     180deg,
-    #FFFFFF 0%,
-    #FFF8E0 15%,
-    #F4DC9B 40%,
-    #DFC06D 68%,
-    #C89B38 88%,
-    #B5872A 100%
+    #FFFDF2 0%,
+    #FCE7A2 22%,
+    #E1AD39 48%,
+    #A6741C 72%,
+    #69420A 100%
   ) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
   color: transparent !important;
-  filter: drop-shadow(0 1px 0.5px rgba(0, 0, 0, 0.65)) !important;
-  line-height: 1.15;
-  text-align: center;
-  white-space: nowrap;
-  position: relative;
-  z-index: 2;
+  text-align: center !important;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.7));
 }
-
-body.light-mode .brand-title,
 body.light-mode .brand h1,
-html.light-mode .brand-title,
-html.light-mode .brand h1 {
-  background: linear-gradient(
-    180deg,
-    #6B440C 0%,
-    #A07424 16%,
-    #DCAE4A 36%,
-    #FFF4C4 52%,
-    #D4A73E 68%,
-    #8C5D14 86%,
-    #4E2E04 100%
-  ) !important;
+body.light-mode .brand-title {
+  background: linear-gradient(135deg, #2b1b04 0%, #52350a 45%, #2b1b04 100%) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
   color: transparent !important;
-  filter: none !important;
-  text-shadow: none !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+  filter: none;
 }
-
-/* Symmetrical Tagline Lockup: PRIVATE WEALTH · PRIVATE SOCIETY (Cormorant Garamond Classical Serif) */
-.brand-tagline-lockup {
+.tagline,
+.brand-subtitle,
+.app-header .tagline,
+.app-header .brand-subtitle {
+  font-family: "Montserrat", sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 8px !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0.16em !important;
+  color: var(--gold-antique, #b89758) !important;
+  margin: 3px 0 0 0 !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  text-align: center !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   gap: 7px !important;
-  width: 100% !important;
-  max-width: 325px !important;
-  margin: 0 auto;
-  position: relative;
-  z-index: 2;
 }
 
-.brand-tagline-text {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 6px !important;
-  font-family: "Cinzel", serif !important;
-  font-size: clamp(9.5px, 2.5vw, 11px) !important;
-  letter-spacing: 0.15em !important;
-  font-weight: 600 !important;
-  white-space: nowrap;
-  color: #FFF2C6 !important;
-  background: none !important;
-  -webkit-text-fill-color: #FFF2C6 !important;
-  text-transform: uppercase;
-  line-height: 1.1;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 6px rgba(245, 215, 130, 0.25)) !important;
+.subtitle-text {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: inherit;
+  color: #d4af6a;
 }
 
-body.light-mode .brand-tagline-text,
-html.light-mode .brand-tagline-text {
-  color: #382204 !important;
-  background: none !important;
-  -webkit-text-fill-color: #382204 !important;
-  font-family: "Cinzel", serif !important;
-  font-size: clamp(9.5px, 2.5vw, 11px) !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.15em !important;
-  filter: drop-shadow(0 0.5px 0 rgba(255, 255, 255, 0.9)) !important;
-  text-shadow: none !important;
-}
-
-.tagline-diamond-sep {
+.subtitle-sep {
   display: inline-block;
   font-size: 5px;
   line-height: 1;
-  color: #FFECA8 !important;
-  background: none !important;
-  -webkit-text-fill-color: #FFECA8 !important;
-  filter: drop-shadow(0 0 3px rgba(255, 236, 168, 0.8));
+  color: #e2b13c;
+  vertical-align: middle;
+  opacity: 0.9;
 }
 
-body.light-mode .tagline-diamond-sep,
-html.light-mode .tagline-diamond-sep {
-  color: #6E440B !important;
-  background: none !important;
-  -webkit-text-fill-color: #5C3809 !important;
-  filter: none !important;
+.subtitle-rule-wrap {
+  display: flex;
+  align-items: center;
+  flex: 0 1 36px;
+  min-width: 14px;
+  max-width: 44px;
 }
 
-.tagline-rule {
-  display: flex !important;
-  align-items: center !important;
-  flex: 1 1 0% !important;
-  min-width: 20px !important;
-  max-width: 48px !important;
-  height: 1px !important;
-}
-
-.tagline-rule .rule-line {
-  flex: 1;
+.rule-line {
+  display: block;
   height: 1px;
+  flex: 1 1 auto;
 }
 
-.tagline-rule-left .rule-line {
-  background: linear-gradient(90deg, rgba(232, 210, 160, 0.05) 0%, rgba(232, 210, 160, 0.65) 55%, #FFF4D0 100%) !important;
+.subtitle-rule-left .rule-line {
+  background: linear-gradient(90deg, #c79a3e 0%, rgba(212, 175, 106, 0.8) 100%) !important;
 }
 
-.tagline-rule-right .rule-line {
-  background: linear-gradient(90deg, #FFF4D0 0%, rgba(232, 210, 160, 0.65) 45%, rgba(232, 210, 160, 0.05) 100%) !important;
+.subtitle-rule-right .rule-line {
+  background: linear-gradient(90deg, rgba(212, 175, 106, 0.8) 0%, #c79a3e 100%) !important;
 }
 
-body.light-mode .tagline-rule-left .rule-line,
-html.light-mode .tagline-rule-left .rule-line {
-  background: linear-gradient(90deg, rgba(74, 46, 8, 0.05) 0%, rgba(140, 95, 25, 0.65) 55%, #4A2E08 100%) !important;
-}
-
-body.light-mode .tagline-rule-right .rule-line,
-html.light-mode .tagline-rule-right .rule-line {
-  background: linear-gradient(90deg, #4A2E08 0%, rgba(140, 95, 25, 0.65) 45%, rgba(74, 46, 8, 0.05) 100%) !important;
-}
-
-.tagline-rule .rule-diamond {
-  width: 3px;
-  height: 3px;
-  transform: rotate(45deg);
+.rule-diamond {
+  display: inline-block;
+  font-size: 5px;
+  line-height: 1;
+  color: #e2b13c;
   flex-shrink: 0;
-  background: linear-gradient(135deg, #FFFFFF 0%, #F5D989 45%, #B98727 100%) !important;
-  box-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.5);
 }
 
-body.light-mode .tagline-rule .rule-diamond,
-html.light-mode .tagline-rule .rule-diamond {
-  background: linear-gradient(135deg, #FAECC5 0%, #DCAE4A 50%, #684514 100%) !important;
-  box-shadow: 0 1px 1px rgba(50, 25, 5, 0.25) !important;
+/* Fallback for legacy span.subtitle-rule */
+.subtitle-rule {
+  display: block;
+  height: 1px;
+  width: 26px;
+  flex: 0 1 28px;
+  min-width: 14px;
+  max-width: 32px;
+  opacity: 0.85;
+}
+
+.subtitle-rule-left {
+  background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 106, 0.75) 100%) !important;
+}
+
+.subtitle-rule-right {
+  background: linear-gradient(90deg, rgba(212, 175, 106, 0.75) 0%, transparent 100%) !important;
+}
+
+body.light-mode .tagline,
+body.light-mode .brand-subtitle,
+body.light-mode .app-header .tagline,
+body.light-mode .app-header .brand-subtitle {
+  color: #634819 !important;
+  font-weight: 500 !important;
+}
+
+body.light-mode .subtitle-text {
+  color: #52350a !important;
+}
+
+body.light-mode .subtitle-sep,
+body.light-mode .rule-diamond {
+  color: #875b10 !important;
+}
+
+body.light-mode .subtitle-rule-left .rule-line,
+body.light-mode .subtitle-rule-right .rule-line {
+  background: rgba(160, 116, 36, 0.6) !important;
+}
+
+body.light-mode .subtitle-rule-left {
+  background: linear-gradient(90deg, transparent 0%, rgba(166, 124, 51, 0.65) 100%) !important;
+}
+
+body.light-mode .subtitle-rule-right {
+  background: linear-gradient(90deg, rgba(166, 124, 51, 0.65) 0%, transparent 100%) !important;
+}
+.section-rule,
+.section-name,
+#sectionName {
+  display: none !important;
 }
 
 .app-main {
@@ -29459,28 +29615,43 @@ body.light-mode #authLoginOverlay .luxury-modal-header {
 }
 
 #authLoginOverlay .auth-brand-title {
-  font-family: 'Cinzel', serif !important;
-  font-size: 15.5px !important;
-  color: #f3d882 !important;
-  letter-spacing: 0.16em !important;
-  font-weight: 700 !important;
+  font-family: "Cormorant Garamond", "Cinzel", serif !important;
+  font-size: 17px !important;
+  letter-spacing: 0.08em !important;
+  font-weight: 600 !important;
   margin: 0 0 2px 0 !important;
-  text-shadow: 0 2px 10px rgba(212, 175, 55, 0.25) !important;
+  background: linear-gradient(
+    180deg,
+    #FFFDF2 0%,
+    #FCE7A2 22%,
+    #E1AD39 48%,
+    #A6741C 72%,
+    #69420A 100%
+  ) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
   line-height: 1.2 !important;
   text-align: center !important;
   width: 100% !important;
 }
 
 #authLoginOverlay .auth-brand-tagline {
-  font-size: 7.5px !important;
-  color: #9f9689 !important;
-  letter-spacing: 0.2em !important;
+  font-size: 8px !important;
+  color: var(--gold-antique, #b89758) !important;
+  letter-spacing: 0.16em !important;
   text-transform: uppercase !important;
-  font-family: 'Manrope', sans-serif !important;
+  font-family: "Montserrat", sans-serif !important;
+  font-weight: 500 !important;
   margin: 0 !important;
   line-height: 1.2 !important;
   text-align: center !important;
   width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
 }
 
 #authLoginOverlay .luxury-modal-body,
@@ -29976,7 +30147,6 @@ body :not(
 /* When the app is in English mode (html[lang="en"] or html[dir="ltr"]):
    All UI elements outside the frozen cards and sovereign oath are guaranteed Manrope */
 html[lang="en"] :where(
-  .app-header > *:not(.brand),
   .bottom-nav,
   #club-tab,
   #boutique-tab,
@@ -30001,6 +30171,56 @@ html[dir="ltr"] #profile-tab .oath-signature-handwritten {
   line-height: 1.15 !important;
   font-style: normal !important;
   font-weight: 500 !important;
+}
+
+/* Explicit unified brand header typography preservation */
+.app-header .brand h1,
+.app-header h1.brand-title,
+.brand h1,
+h1.brand-title,
+.auth-brand-title,
+#authLoginOverlay .auth-brand-title {
+  font-family: "Cormorant Garamond", "Cinzel", serif !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  font-size: 19.5px !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+}
+
+#authLoginOverlay .auth-brand-title {
+  font-size: 17px !important;
+}
+
+.app-header .brand .tagline,
+.app-header p.brand-subtitle,
+.brand .tagline,
+p.brand-subtitle,
+.auth-brand-tagline,
+#authLoginOverlay .auth-brand-tagline {
+  font-family: "Montserrat", sans-serif !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.16em !important;
+  font-size: 8px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+}
+
+/* ==========================================================================
+   STRICT IMMUTABLE SAFEGUARD: MASTER MEMBERSHIP CARD & PROFILE HERO CARD
+   Preserve existing font-family cascade without interference.
+   ========================================================================== */
+.membership-card,
+.membership-card *,
+#page-card,
+#page-card *,
+#membershipCard,
+#membershipCard * {
+  /* Strictly preserved original fonts */
 }
 
 /* ==========================================================================
@@ -43386,3 +43606,13 @@ html body #editProfileModal .modal-circle-item .mci-icon-box svg {
   height: 14px !important;
 }
 
+
+/* TradingView Ticker Tape migration: official branding must stay fully visible */
+.ticker-viewport:has(.tradingview-widget-container) {
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+  overflow: visible !important;
+}
+.ticker-viewport .tradingview-widget-container {
+  width: 100% !important;
+}
